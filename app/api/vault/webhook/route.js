@@ -4,11 +4,10 @@ import { getInvoice, updateInvoice } from '../../../../lib/db';
 import { generateInvoicePdf } from '../../../../lib/pdf-generator';
 import { sendInvoiceEmail } from '../../../../lib/email-sender';
 
-const stripe = new Stripe(process.env.NEXUS_STRIPE_SECRET);
-
 export async function POST(req) {
   const signature = req.headers.get('stripe-signature');
   const webhookSecret = process.env.NEXUS_STRIPE_WEBHOOK_SECRET;
+  const stripeKey = process.env.NEXUS_STRIPE_SECRET;
 
   let event;
 
@@ -16,6 +15,11 @@ export async function POST(req) {
     const rawBody = await req.text();
 
     if (webhookSecret && signature) {
+      if (!stripeKey) {
+        throw new Error('NEXUS_STRIPE_SECRET environment variable is missing.');
+      }
+      // Initialize Stripe only when verifying a real signature at runtime
+      const stripe = new Stripe(stripeKey);
       event = stripe.webhooks.constructEvent(rawBody, signature, webhookSecret);
     } else {
       console.warn('⚠️ Webhook Secret or Signature missing. Parsing body directly for local development.');
