@@ -1,0 +1,57 @@
+[
+  {
+    "id": "INV-1001",
+    "clientId": "CL_01",
+    "clientName": "Acme Corp",
+    "clientEmail": "client-acme@nexus.com",
+    "amount": 5000,
+    "description": "Nexus Executive B2B Strategy Consulting",
+    "status": "paid",
+    "createdAt": "2026-06-03T11:26:57.407Z",
+    "paidAt": "2026-06-03T11:31:33.147Z"
+  },
+  {
+    "id": "INV-1002",
+    "clientId": "CL_02",
+    "clientName": "Global Tech Solutions",
+    "clientEmail": "client-global@nexus.com",
+    "amount": 15000,
+    "description": "Enterprise Cloud Migration & Architecture Review",
+    "status": "paid",
+    "createdAt": "2026-06-03T11:26:57.407Z",
+    "paidAt": "2026-06-03T11:35:21.937Z"
+  },
+  {
+    "id": "INV-3330",
+    "status": "pending",
+    "createdAt": "2026-06-03T11:27:33.614Z",
+    "paidAt": null,
+    "clientId": "CL_02",
+    "clientName": "Global Tech Solutions",
+    "clientEmail": "client-global@nexus.com",
+    "amount": 500000000,
+    "description": "b2b architecture "
+  },
+  {
+    "id": "INV-5806",
+    "status": "pending",
+    "createdAt": "2026-06-03T12:12:37.027Z",
+    "paidAt": null,
+    "clientId": "CL_02",
+    "clientName": "Global Tech Solutions",
+    "clientEmail": "client-global@nexus.com",
+    "amount": 15000,
+    "description": "enterprise architecture design review"
+  },
+  {
+    "id": "INV-5617",
+    "status": "paid",
+    "createdAt": "2026-06-03T12:16:21.890Z",
+    "paidAt": "2026-06-03T12:18:14.237Z",
+    "clientId": "CL_01",
+    "clientName": "Acme Corp",
+    "clientEmail": "client-acme@nexus.com",
+    "amount": 150000,
+    "description": "xyz"
+  }
+]
